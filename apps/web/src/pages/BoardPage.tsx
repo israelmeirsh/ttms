@@ -3,6 +3,7 @@ import { useParams } from 'react-router-dom';
 import { TaskStatus } from '@ttms/shared';
 import { KanbanColumn } from '../components/KanbanColumn';
 import { useChangeTaskStatus, useTeamTasks } from '../hooks/useTasks';
+import { useTaskSocket } from '../hooks/useTaskSocket';
 
 const COLUMNS: ReadonlyArray<{ title: string; status: TaskStatus }> = [
   { title: 'Backlog', status: TaskStatus.Backlog },
@@ -16,6 +17,7 @@ export const BoardPage: FC = () => {
   const { teamId = '' } = useParams<{ teamId: string }>();
   const { data: tasks = [], isLoading, isError } = useTeamTasks(teamId);
   const changeStatus = useChangeTaskStatus(teamId);
+  useTaskSocket(teamId);
 
   const grouped = useMemo(() => {
     const map = new Map<TaskStatus, typeof tasks>();

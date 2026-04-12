@@ -1,7 +1,7 @@
 # PROJECT_TRACKER — Team & Task Management System
 
 ## Current Milestone
-**M5 — Kanban Board**: Full-stack vertical slice complete. API + Web wired end-to-end for auth, teams, tasks, drag-and-drop state transitions.
+**M6 — Real-time updates**: WebSocket gateway (socket.io, `/tasks` namespace) broadcasts `task.created|updated|deleted` to `team:{id}` rooms; frontend `useTaskSocket` hook invalidates React Query cache on events.
 
 ## Completed
 - [x] M0 — Monorepo layout (apps/api, apps/web, packages/shared) + strict TS base config
@@ -12,6 +12,9 @@
 - [x] M4 — React + Vite + Tailwind + React Query + Axios + Zustand (persisted auth)
 - [x] M5 — Kanban board page, TaskCard/KanbanColumn components, native HTML5 drag-and-drop → `PATCH /tasks/:id/status`
 - [x] Strategy Pattern — `PrioritySortStrategy` for task ordering
+- [x] M6 — `TasksGateway` + shared `TASK_EVENTS` contract + `useTaskSocket` hook; Vite WS proxy
+- [x] Docker Compose (Postgres 16) + `.env.example`
+- [x] Git repo initialized + initial commit
 - [ ] M6 — WebSocket gateway for real-time task updates
 - [ ] M7 — Unit tests (Jest) + E2E (Supertest), >80% coverage
 - [ ] M8 — Dockerfile, docker-compose, CI (GitHub Actions)
