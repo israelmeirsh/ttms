@@ -6,7 +6,7 @@ import { UsersRepository } from '../users/users.repository';
 import { UserEntity } from '../users/user.entity';
 import { LoginDto, RegisterDto } from './dto/auth.dto';
 
-interface AuthResult {
+export interface AuthResult {
   accessToken: string;
   user: PublicUser;
 }

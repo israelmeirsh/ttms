@@ -1,7 +1,7 @@
 import { Injectable, Logger } from '@nestjs/common';
 import {
   OnGatewayConnection,
-  OnGatewayDisconnection,
+  OnGatewayDisconnect,
   SubscribeMessage,
   WebSocketGateway,
   WebSocketServer,
@@ -13,7 +13,7 @@ import { TASK_EVENTS, TaskEventPayload, ITask, TaskEventName } from '@ttms/share
 
 @Injectable()
 @WebSocketGateway({ cors: { origin: '*' }, namespace: '/tasks' })
-export class TasksGateway implements OnGatewayConnection, OnGatewayDisconnection {
+export class TasksGateway implements OnGatewayConnection, OnGatewayDisconnect {
   private readonly logger = new Logger(TasksGateway.name);
 
   @WebSocketServer()
@@ -23,7 +23,7 @@ export class TasksGateway implements OnGatewayConnection, OnGatewayDisconnection
     this.logger.log(`client connected: ${client.id}`);
   }
 
-  handleDisconnection(client: Socket): void {
+  handleDisconnect(client: Socket): void {
     this.logger.log(`client disconnected: ${client.id}`);
   }
 

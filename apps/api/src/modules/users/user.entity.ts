@@ -15,7 +15,7 @@ export class UserEntity {
   @Column()
   passwordHash!: string;
 
-  @Column({ type: 'enum', enum: UserRole, default: UserRole.Member })
+  @Column({ type: 'varchar', length: 16, default: UserRole.Member })
   role!: UserRole;
 
   @Column({ type: 'simple-array', default: '' })

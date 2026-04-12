@@ -13,10 +13,10 @@ export class TaskEntity {
   description!: string;
 
   @Index()
-  @Column({ type: 'enum', enum: TaskStatus, default: TaskStatus.Backlog })
+  @Column({ type: 'varchar', length: 16, default: TaskStatus.Backlog })
   status!: TaskStatus;
 
-  @Column({ type: 'enum', enum: TaskPriority, default: TaskPriority.Medium })
+  @Column({ type: 'varchar', length: 16, default: TaskPriority.Medium })
   priority!: TaskPriority;
 
   @Index()
@@ -29,7 +29,7 @@ export class TaskEntity {
   @Column('uuid')
   reporterId!: string;
 
-  @Column({ type: 'timestamptz', nullable: true })
+  @Column({ type: 'datetime', nullable: true })
   dueDate!: Date | null;
 
   @Column({ type: 'simple-array', default: '' })
